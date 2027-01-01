@@ -2241,7 +2241,7 @@ fi
 if grep vmess-xr "$HOME/agsbx/xr.json" >/dev/null 2>&1 || grep vmess-sb "$HOME/agsbx/sb.json" >/dev/null 2>&1; then
 echo "💣【 Vmess-ws 】节点信息如下："
 port_vm_ws=$(cat "$HOME/agsbx/port_vm_ws")
-vm_link="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vm-ws-$hostname\", \"add\": \"$server_ip\", \"port\": \"$port_vm_ws\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"www.bing.com\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
+vm_link="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vm-ws-$hostname\", \"add\": \"$server_ip\", \"port\": \"$port_vm_ws\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"aes-128-gcm\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"www.bing.com\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
 echo "$vm_link" >> "$HOME/agsbx/jhsub.txt"
 echo "$vm_link"
 echo
@@ -2270,7 +2270,7 @@ cat <<EOF
                 "type": "ws"
             },
             "type": "vmess",
-            "security": "auto",
+            "security": "aes-128-gcm",
             "uuid": "$uuid"
         },
 EOF
@@ -2286,7 +2286,7 @@ cat <<EOF
   port: $port_vm_ws                                     
   uuid: $uuid       
   alterId: 0
-  cipher: auto
+  cipher: aes-128-gcm
   udp: true
   tls: false
   network: ws
@@ -2303,7 +2303,7 @@ echo "- ${sxname}vmess-ws-$hostname"
 if [ -f "$HOME/agsbx/cdnym" ]; then
 echo "💣【 Vmess-ws-cdn 】节点信息如下："
 echo "注：默认地址 www.shopify.com 可自行更换优选IP域名，如是回源端口需手动修改443或者80系端口"
-vm_cdn_link="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vm-ws-cdn-$hostname\", \"add\": \"www.shopify.com\", \"port\": \"$port_vm_ws\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$xvvmcdnym\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
+vm_cdn_link="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vm-ws-cdn-$hostname\", \"add\": \"www.shopify.com\", \"port\": \"$port_vm_ws\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"aes-128-gcm\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$xvvmcdnym\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
 echo "$vm_cdn_link" >> "$HOME/agsbx/jhsub.txt"
 echo "$vm_cdn_link"
 echo
@@ -2678,7 +2678,7 @@ case "$_seen" in
 *) _aname="${sxname}vmess-ws-tls-argo${tu}-$hostname-$_ap" ;;
 esac
 _seen="$_seen$_ap "
-_alink="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"$_aname\", \"add\": \"$_aip\", \"port\": \"$_ap\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"$_atls\", \"sni\": \"$_asni\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
+_alink="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"$_aname\", \"add\": \"$_aip\", \"port\": \"$_ap\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"aes-128-gcm\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"$_atls\", \"sni\": \"$_asni\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
 echo "$_alink" >> "$HOME/agsbx/jhsub.txt"
 [ "$_agn" = 1 ] && vmatls_link1="$_alink"
 [ "$_agn" = 7 ] && vma_link7="$_alink"
@@ -2708,7 +2708,7 @@ cat <<EOF
                 "type": "ws"
             },
             "type": "vmess",
-            "security": "auto",
+            "security": "aes-128-gcm",
             "uuid": "$uuid"
         },
 {
@@ -2734,7 +2734,7 @@ cat <<EOF
                 "type": "ws"
             },
             "type": "vmess",
-            "security": "auto",
+            "security": "aes-128-gcm",
             "uuid": "$uuid"
         },
 EOF
@@ -2751,7 +2751,7 @@ cat <<EOF
   port: 443                                     
   uuid: $uuid       
   alterId: 0
-  cipher: auto
+  cipher: aes-128-gcm
   udp: true
   tls: true
   network: ws
@@ -2766,7 +2766,7 @@ cat <<EOF
   port: 8443                                     
   uuid: $uuid       
   alterId: 0
-  cipher: auto
+  cipher: aes-128-gcm
   udp: true
   tls: true
   network: ws
