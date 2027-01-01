@@ -1859,8 +1859,6 @@ cat <<EOF
   tls: true
   servername: $ym_vl_re
   client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  encryption: "$enkey"
   reality-opts:
     public-key: $public_key_x
     short-id: $short_id_x
@@ -1891,8 +1889,6 @@ cat <<EOF
   udp: true
   network: xhttp
   tls: false
-  flow: xtls-rprx-vision
-  encryption: "$enkey"
   xhttp-opts:
     path: $uuid-vx
     mode: auto
@@ -2808,8 +2804,6 @@ cat <<EOF
   server: "$agip1"
   port: 443
   uuid: "$uuid"
-  encryption: "$enkey"
-  flow: xtls-rprx-vision
   udp: true
   tls: true
   servername: "$argodomain"
@@ -2824,8 +2818,6 @@ cat <<EOF
   server: "$agip3"
   port: 80
   uuid: "$uuid"
-  encryption: "$enkey"
-  flow: xtls-rprx-vision
   udp: true
   network: xhttp
   xhttp-opts:
