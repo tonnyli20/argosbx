@@ -3441,6 +3441,9 @@ mkdir -p $HOME/websbx/"$(cat $HOME/agsbx/subtoken.log 2>/dev/null)"
 ln -sf $HOME/agsbx/clmi.yaml $HOME/websbx/"$(cat $HOME/agsbx/subtoken.log 2>/dev/null)"/clmi.yaml
 ln -sf $HOME/agsbx/sbox.json $HOME/websbx/"$(cat $HOME/agsbx/subtoken.log 2>/dev/null)"/sbox.json
 ln -sf $HOME/agsbx/jhsub.txt $HOME/websbx/"$(cat $HOME/agsbx/subtoken.log 2>/dev/null)"/jhsub.txt
+# sing-box / Karing 兼容订阅：剔除 sing-box 内核不支持的节点（xhttp 传输、VLESS-ENC、旧版 base64 snell）
+awk '/^vless:\/\// { if ($0 ~ /type=xhttp/ || $0 ~ /encryption=mlkem/) next } /^snell:\/\// { if ($0 !~ /@/) next } /^$/ { next } { print }' "$HOME/agsbx/jhsub.txt" > "$HOME/agsbx/jhsub_sb.txt"
+ln -sf $HOME/agsbx/jhsub_sb.txt $HOME/websbx/"$(cat $HOME/agsbx/subtoken.log 2>/dev/null)"/jhsub_sb.txt
 if command -v apk >/dev/null 2>&1; then
 busybox-extras httpd -f -p "$(cat $HOME/agsbx/subport.log 2>/dev/null)" -h $HOME/websbx > /dev/null 2>&1 &
 else
