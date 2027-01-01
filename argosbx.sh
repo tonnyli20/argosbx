@@ -598,10 +598,22 @@ cat >> "$HOME/agsbx/xr.json" <<EOF
       },
       "streamSettings": {
         "network": "xhttp",
+        "security": "tls",
         "xhttpSettings": {
           "host": "",
           "path": "${uuid}-vx",
           "mode": "auto"
+        },
+        "tlsSettings": {
+          "alpn": [
+            "h2", "http/1.1"
+          ],
+          "certificates": [
+            {
+              "certificateFile": "$certificateHTA",
+              "keyFile": "$keyHTA"
+            }
+          ]
         }
       },
         "sniffing": {
@@ -755,8 +767,20 @@ cat >> "$HOME/agsbx/xr.json" <<EOF
       },
       "streamSettings": {
         "network": "ws",
+        "security": "tls",
         "wsSettings": {
           "path": "${uuid}-vw"
+        },
+        "tlsSettings": {
+          "alpn": [
+            "http/1.1"
+          ],
+          "certificates": [
+            {
+              "certificateFile": "$certificateHTA",
+              "keyFile": "$keyHTA"
+            }
+          ]
         }
       },
         "sniffing": {
@@ -1875,7 +1899,7 @@ fi
 if grep vless-xhttp "$HOME/agsbx/xr.json" >/dev/null 2>&1; then
 echo "💣【 Vless-xhttp-enc 】支持ENC加密，节点信息如下："
 port_vx=$(cat "$HOME/agsbx/port_vx")
-vl_vx_link="vless://$uuid@$server_ip:$port_vx?encryption=none&type=xhttp&path=$uuid-vx&mode=auto#${sxname}vl-xhttp-enc-$hostname"
+vl_vx_link="vless://$uuid@$server_ip:$port_vx?encryption=none&security=tls&sni=$sni&insecure=$jhins&allowInsecure=$jhins&fp=chrome&type=xhttp&path=$uuid-vx&mode=auto#${sxname}vl-xhttp-enc-$hostname"
 echo "$vl_vx_link" >> "$HOME/agsbx/jhsub.txt"
 echo "$vl_vx_link"
 echo
@@ -1887,8 +1911,11 @@ cat <<EOF
   port: $port_vx
   uuid: $uuid
   udp: true
+  tls: true
   network: xhttp
-  tls: false
+  servername: $sni
+  client-fingerprint: chrome
+  skip-cert-verify: $msins
   xhttp-opts:
     path: $uuid-vx
     mode: auto
@@ -1900,7 +1927,7 @@ echo "- ${sxname}vless-xhttp-enc-$hostname"
 if [ -f "$HOME/agsbx/cdnym" ]; then
 echo "💣【 Vless-xhttp-ecn-cdn 】支持ENC加密，节点信息如下："
 echo "可自行更换优选IP域名，如是回源端口需手动修改443或者80系端口(无订阅节点)"
-vl_vx_cdn_link="vless://$uuid@$cdnip1:$port_vx?encryption=none&type=xhttp&host=$xvvmcdnym&path=$uuid-vx&mode=auto#${sxname}vl-xhttp-enc-cdn-$hostname"
+vl_vx_cdn_link="vless://$uuid@$cdnip1:$port_vx?encryption=none&security=tls&sni=$xvvmcdnym&insecure=1&allowInsecure=1&fp=chrome&type=xhttp&host=$xvvmcdnym&path=$uuid-vx&mode=auto#${sxname}vl-xhttp-enc-cdn-$hostname"
 echo "$vl_vx_cdn_link" >> "$HOME/agsbx/jhsub.txt"
 echo "$vl_vx_cdn_link"
 echo
@@ -1909,7 +1936,7 @@ fi
 if grep vless-ws "$HOME/agsbx/xr.json" >/dev/null 2>&1; then
 echo "💣【 Vless-ws-enc 】支持ENC加密，节点信息如下："
 port_vw=$(cat "$HOME/agsbx/port_vw")
-vl_vw_link="vless://$uuid@$server_ip:$port_vw?encryption=none&flow=&type=ws&path=$uuid-vw#${sxname}vl-ws-enc-$hostname"
+vl_vw_link="vless://$uuid@$server_ip:$port_vw?encryption=none&flow=&security=tls&sni=$sni&insecure=$jhins&allowInsecure=$jhins&fp=chrome&type=ws&path=$uuid-vw#${sxname}vl-ws-enc-$hostname"
 echo "$vl_vw_link" >> "$HOME/agsbx/jhsub.txt"
 echo "$vl_vw_link"
 echo
@@ -1921,8 +1948,11 @@ cat <<EOF
   port: $port_vw
   uuid: $uuid
   udp: true
-  tls: false
+  tls: true
   network: ws
+  servername: $sni
+  client-fingerprint: chrome
+  skip-cert-verify: $msins
   encryption: none
   ws-opts:
     path: $uuid-vw
@@ -1934,7 +1964,7 @@ echo "- ${sxname}vless-ws-enc-$hostname"
 if [ -f "$HOME/agsbx/cdnym" ]; then
 echo "💣【 Vless-ws-enc-cdn 】支持ENC加密，节点信息如下："
 echo "可自行更换优选IP域名，如是回源端口需手动修改443或者80系端口(无订阅节点)"
-vl_vw_cdn_link="vless://$uuid@$cdnip1:$port_vw?encryption=none&flow=&type=ws&host=$xvvmcdnym&path=$uuid-vw#${sxname}vl-ws-enc-cdn-$hostname"
+vl_vw_cdn_link="vless://$uuid@$cdnip1:$port_vw?encryption=none&flow=&security=tls&sni=$xvvmcdnym&insecure=1&allowInsecure=1&fp=chrome&type=ws&host=$xvvmcdnym&path=$uuid-vw#${sxname}vl-ws-enc-cdn-$hostname"
 echo "$vl_vw_cdn_link" >> "$HOME/agsbx/jhsub.txt"
 echo "$vl_vw_cdn_link"
 echo
